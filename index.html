@@ -470,6 +470,24 @@
     .contact-info .text-dark { color: var(--dark-text) !important; }
     .contact-info .text-muted { color: var(--muted-text) !important; }
 
+    /* Skriveni kontakt podaci (otkrivaju se klikom) */
+    .contact-reveal {
+        background: none;
+        border: 0;
+        padding: 0;
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        text-decoration: underline dotted;
+        text-underline-offset: 3px;
+    }
+    #topBar .contact-reveal { color: rgba(255, 255, 255, 0.8); }
+    #topBar .contact-reveal:hover { color: #fff; }
+    .contact-reveal small { opacity: 0.7; font-weight: normal; }
+    .contact-revealed { animation: contactFadeIn 0.4s ease; }
+    .contact-info a.contact-revealed { color: inherit; text-decoration: none; }
+    @keyframes contactFadeIn { from { opacity: 0; } to { opacity: 1; } }
+
     /* Stil za cenovnik listu */
     .pricing-list-item {
         padding: 1rem 0;
@@ -620,12 +638,12 @@
 <div id="topBar">
     <div class="container">
         <div class="contact-item">
-            <i class="bi bi-telephone-fill"></i> 
-            <a href="tel:+381638243438">+381 63 824 3438</a>
+            <i class="bi bi-telephone-fill"></i>
+            <button type="button" class="contact-reveal" data-kind="phone" data-render="link" data-v="ODM0MzQyODM2MTgzKw==" aria-label="Prikaži broj telefona">+381 63 *** **** <small>(prikaži)</small></button>
         </div>
         <div class="contact-item">
-            <i class="bi bi-envelope-fill"></i> 
-            <a href="mailto:masterenglisheasy@gmail.com">masterenglisheasy@gmail.com</a>
+            <i class="bi bi-envelope-fill"></i>
+            <button type="button" class="contact-reveal" data-kind="email" data-render="link" data-v="bW9jLmxpYW1nQHlzYWVoc2lsZ25lcmV0c2Ft" aria-label="Prikaži email adresu">Prikaži email</button>
         </div>
     </div>
 </div>
@@ -1164,8 +1182,8 @@
         
         <div class="text-center mt-5 reveal reveal-delay-1 contact-info">
             <p class="text-muted mb-2">Ili me kontaktiraj direktno:</p>
-            <a href="mailto:masterenglisheasy@gmail.com" class="text-decoration-none text-dark fw-bold me-3"><i class="bi bi-envelope me-1"></i> masterenglisheasy@gmail.com</a>
-            <span class="text-decoration-none text-dark fw-bold d-block d-md-inline-block mt-2 mt-md-0"><i class="bi bi-whatsapp me-1"></i> +381 63 824 3438</span>
+            <span class="text-dark fw-bold me-3"><i class="bi bi-envelope me-1"></i> <button type="button" class="contact-reveal" data-kind="email" data-render="link" data-v="bW9jLmxpYW1nQHlzYWVoc2lsZ25lcmV0c2Ft" aria-label="Prikaži email adresu">Prikaži email</button></span>
+            <span class="text-dark fw-bold d-block d-md-inline-block mt-2 mt-md-0"><i class="bi bi-whatsapp me-1"></i> <button type="button" class="contact-reveal" data-kind="phone" data-render="text" data-v="ODM0MzQyODM2MTgzKw==" aria-label="Prikaži broj telefona">+381 63 *** **** <small>(prikaži)</small></button></span>
         </div>
 
       </div>
@@ -1211,7 +1229,8 @@
 <!-- EmailJS -->
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 <script src="scripts/analytics.js"></script>
-<script src="scripts/functions.js"></script> 
+<script src="scripts/functions.js"></script>
+<script src="scripts/contact-reveal.js"></script>
 <script>
   (function(){
     emailjs.init("r8V7IfWngv7nV0xRE"); // Zameni ovo svojim stvarnim EmailJS Public Key-om
